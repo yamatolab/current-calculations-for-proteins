@@ -334,12 +334,13 @@ class TwoBodyForceBase:
 
     def get_maxpair(self, interact_table):
         maxpair = 0
-        for t in interact_table:
-            npair = 0
-            for iatm, jatm_beg, jatm_end in t:
-                npair += jatm_end - jatm_beg + 1
+        if interact_table is not None:
+            for t in interact_table:
+                npair = 0
+                for iatm, jatm_beg, jatm_end in t:
+                    npair += jatm_end - jatm_beg + 1
 
-            maxpair = max(maxpair, npair)
+                maxpair = max(maxpair, npair)
 
         return maxpair
 
