@@ -268,26 +268,30 @@ def init_current(setting, par):
     # Make interaction tables.
     t_0 = time.time()
     # Make table for nonbonded.
-    nonbonded_table = topology.get_nonbonded_table()
+    if setting.curp.nonbonded_method == 'cutoff':
+        nonbonded_table = topology.get_nonbonded_table()
 
-    # Make table for target atoms.
-    from curp.table import target
-    if setting.curp.method == "momentum-current":
-        inttable = target.make_interaction_table_current(
-            nonbonded_table, target_atoms, natom)
-    elif setting.curp.method in ("energy-flux", "heat-flux", "kinetic-flux"):
-        inttable = target.make_interaction_table_flux(
-            nonbonded_table, target_atoms, natom)
-    else:
-        inttable = nonbonded_table
+        # Make table for target atoms.
+        from curp.table import target
+        if setting.curp.method == "momentum-current":
+            inttable = target.make_interaction_table_current(
+                nonbonded_table, target_atoms, natom)
+        elif setting.curp.method in ("energy-flux", "heat-flux", "kinetic-flux"):
+            inttable = target.make_interaction_table_flux(
+                nonbonded_table, target_atoms, natom)
+        else:
+            inttable = nonbonded_table
 
-    # Make table for group pair.
-    if gpair_table:
-        gp = group_pair.GroupPair(gpair_table, gname_iatoms_pairs, 
-                                  setting.curp.table_length_limit, natom)
-        inttable = gp.get_inttable_with_gpair(inttable)
+        # Make table for group pair.
+        if gpair_table:
+            gp = group_pair.GroupPair(gpair_table, gname_iatoms_pairs, 
+                                    setting.curp.table_length_limit, natom)
+            inttable = gp.get_inttable_with_gpair(inttable)
 
-    interact_table = gen_tables(inttable)
+        interact_table = gen_tables(inttable)
+    
+    elif setting.curp.nonbonded_method == 'treecode':
+        interact_table = None
 
     label_time_pairs += [("Interaction table", time.time()-t_0)]
 
@@ -307,7 +311,8 @@ def init_current(setting, par):
     # Decide Writer.
     t_0 = time.time()
     
-    logger.info("length of nonbonded_table: {}".format(len(interact_table)))
+    if setting.curp.nonbonded_method == 'cutoff':
+        logger.info("length of nonbonded_table: {}".format(len(interact_table)))
 
     if par.is_root():
         from curp.current.writer import get_writer
