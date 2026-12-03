@@ -1076,7 +1076,7 @@ private:
             if (igrp != Jgrp){
                 eflux_ij_far(Jgrp-1, igrp-1) -= e_ij;
             }
-            count_far += size_source;
+            count_far += size_pairs;
 
         }
         int t1 = time_now();
