@@ -1223,7 +1223,7 @@ private:
                 cal_hflux_near_bonded(fij, vij, rij, igrp, jgrp);
             }
             else if (flag_energy == true){
-                cal_eflux_near_bonded(fij, vij, rij, igrp, jgrp);
+                cal_eflux_near_bonded(fij, vij, igrp, jgrp);
             }
         }
         if (output_to_err_file == true){
@@ -1243,7 +1243,7 @@ private:
     };
 
     // calculate energy flux for bonded atom pairs
-    void cal_eflux_near_bonded(Vector3d fij, Vector3d vij, Vector3d rij, int igrp, int jgrp){
+    void cal_eflux_near_bonded(Vector3d fij, Vector3d vij, int igrp, int jgrp){
 
         double e_ij = fij.dot(vij) * 0.5;
         
