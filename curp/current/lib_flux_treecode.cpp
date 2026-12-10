@@ -653,7 +653,7 @@ private:
             
             int type_source = atom_types[idx_source];
 
-            Matrix3d temp = Matrix3d::Zero();
+            Vector3d h_temp = Vector3d::Zero();
 
             for (int j = 0; j < size_pairs; j++){
 
@@ -698,12 +698,10 @@ private:
                 
                     Vector3d fij = rij * (coulomb + vdw); // electrostatic + vdw force
 
-                    temp.row(0) += rx * fij;
-                    temp.row(1) += ry * fij;
-                    temp.row(2) += rz * fij;
+                    h_temp += rij * (fij.dot(vi)); // heat flux contribution
                 }
             }
-            Vector3d h_ij = temp * vi * 0.5;
+            Vector3d h_ij = h_temp * 0.5;
 
             int idx_target = cells[0].leaf[0] - 1;
             int jgrp = iatom_to_igroup[idx_target];
