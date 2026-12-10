@@ -249,8 +249,6 @@ public:
         int t0 = time_now();
 
         // initialize variables
-        t_crd = MatrixX3dRowMajor::Zero(natom, 3);
-        t_vel = MatrixX3dRowMajor::Zero(natom, 3);
         t_crd = crd;
         t_vel = vel;
 
