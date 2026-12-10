@@ -1195,11 +1195,12 @@ private:
 
             double r       = sqrt(rij(0) * rij(0) + rij(1) * rij(1) + rij(2) * rij(2));
             double inv_r   = 1.0 / r;
-            double inv_r3  = inv_r * inv_r * inv_r;              // 1/r^3
-            double inv_r8  = inv_r3 * inv_r3 * inv_r * inv_r;    // 1/r^8
-            double inv_r14  = inv_r8 * inv_r3 * inv_r3;          // 1/r^14
+            double inv_r2  = inv_r * inv_r;
+            double inv_r3  = inv_r * inv_r2;            // 1/r^3
+            double inv_r6  = inv_r3 * inv_r3;           // 1/r^6
+            double inv_r8  = inv_r2 * inv_r6;           // 1/r^8
+            double inv_r14 = inv_r6 * inv_r8;           // 1/r^14
             
-            double coeff    = 332.05221729;
             double charge_i = charges[idx_source];
             double charge_j = charges[idx_target];
             double coulomb  = COULOMB_CONST * charge_i * charge_j * inv_r3;
