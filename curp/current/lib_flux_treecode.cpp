@@ -75,6 +75,9 @@ private:
     bool flag_heat   = false;
     bool flag_energy = false;
 
+    // coefficient for electrostatic force
+    static constexpr double COULOMB_CONST = 332.05221729;
+
     // vectors for heat flux
     std::vector<std::vector<Vector3d>> hflux_ij_near = std::vector<std::vector<Vector3d>>();
     std::vector<std::vector<Vector3d>> hflux_ij_far  = std::vector<std::vector<Vector3d>>();
@@ -647,7 +650,7 @@ private:
             int      idx_source = num_source - 1;
             Vector3d crd_source = t_crd.row(idx_source);
             Vector3d vi         = t_vel.row(idx_source);
-            double   charge_i   = charges[idx_source];
+            double   charge_i   = charges[idx_source] * COULOMB_CONST;
             int igrp = iatom_to_igroup[idx_source];
             
             int type_source = atom_types[idx_source];
@@ -679,7 +682,6 @@ private:
                     double r = sqrt(rx * rx + ry * ry + rz * rz);
 
                     double inv_r   = 1.0 / r;
-                    double coeff   = 332.05221729;
                     double inv_r2  = inv_r * inv_r;
                     double inv_r3  = inv_r * inv_r2;            // 1/r^3
                     double inv_r6  = inv_r3 * inv_r3;           // 1/r^6
@@ -687,7 +689,7 @@ private:
                     double inv_r14 = inv_r6 * inv_r8;           // 1/r^14
 
                     double charge_j = charges[idx_target];
-                    double coulomb  = coeff * charge_i * charge_j * inv_r3;
+                    double coulomb  = charge_i * charge_j * inv_r3;
 
                     int type_target = atom_types[idx_target];
 
@@ -737,7 +739,7 @@ private:
             int      idx_source = num_source - 1;
             Vector3d crd_source = t_crd.row(idx_source);
             Vector3d vi         = t_vel.row(idx_source);
-            double   charge_i   = charges[idx_source];
+            double   charge_i   = charges[idx_source] * COULOMB_CONST;
             
             int type_source = atom_types[idx_source];
             Vector3d fij = Vector3d::Zero();
@@ -767,7 +769,6 @@ private:
                     double r = sqrt(rij(0) * rij(0) + rij(1) * rij(1) + rij(2) * rij(2));
 
                     double inv_r   = 1.0 / r;
-                    double coeff   = 332.05221729;
                     double inv_r2  = inv_r * inv_r;
                     double inv_r3  = inv_r * inv_r2;            // 1/r^3
                     double inv_r6  = inv_r3 * inv_r3;           // 1/r^6
@@ -775,7 +776,7 @@ private:
                     double inv_r14 = inv_r6 * inv_r8;           // 1/r^14
 
                     double charge_j = charges[idx_target];
-                    double coulomb  = coeff * charge_i * charge_j * inv_r3;
+                    double coulomb  = charge_i * charge_j * inv_r3;
 
                     int type_target = atom_types[idx_target];
 
@@ -837,7 +838,7 @@ private:
             int idx_source = num_source - 1;
             
             Vector3d vi = t_vel.row(idx_source);
-            double charge = charges[idx_source];
+            double charge = charges[idx_source] * COULOMB_CONST;
 
             int igrp    = iatom_to_igroup[idx_source];
             Vector3d crd_source = t_crd.row(idx_source);
@@ -919,12 +920,11 @@ private:
 
                 // calculate multipole
                 const Matrix<double, 10, 1>& multipole = cell.multipole;
-                double coeff  = 332.05221729 * charge;
 
                 double   fx = multipole.dot(bJx);
                 double   fy = multipole.dot(bJy);
                 double   fz = multipole.dot(bJz);
-                Vector3d f  = Vector3d(-fx, -fy, -fz) * coeff;
+                Vector3d f  = Vector3d(-fx, -fy, -fz);
 
                 const Matrix<double, 3, 10>& multipole_j = cell.multipole_j;
                 bJ.col(0) = bJx;
@@ -977,7 +977,7 @@ private:
             int idx_source = num_source - 1;
             
             Vector3d   vi = t_vel.row(idx_source);
-            double charge = charges[idx_source];
+            double charge = charges[idx_source] * COULOMB_CONST;
             int      igrp = iatom_to_igroup[idx_source];
 
             Vector3d crd_source = t_crd.row(idx_source);
@@ -1058,19 +1058,18 @@ private:
 
                 // calculate multipole
                 const Matrix<double, 10, 1>& multipole = cell.multipole;
-                double coeff  = 332.05221729 * charge;
 
                 double   fx = multipole.dot(bJx);
                 double   fy = multipole.dot(bJy);
                 double   fz = multipole.dot(bJz);
-                Vector3d f  = Vector3d(-fx, -fy, -fz) * coeff;
+                Vector3d f  = Vector3d(-fx, -fy, -fz);
                 fiJ += f;
 
             }
             int idx_target = cells[0].leaf[0] - 1;
             int Jgrp = iatom_to_igroup[idx_target];
 
-            double e_ij = fiJ.dot(vi) * 0.5;
+            double e_ij = fiJ.dot(vi) * 0.5 * charge;
 
             eflux_ij_far(igrp-1, Jgrp-1) += e_ij;
             if (igrp != Jgrp){
@@ -1209,7 +1208,7 @@ private:
             double coeff    = 332.05221729;
             double charge_i = charges[idx_source];
             double charge_j = charges[idx_target];
-            double coulomb  = coeff * charge_i * charge_j * inv_r3;
+            double coulomb  = COULOMB_CONST * charge_i * charge_j * inv_r3;
 
             int type_source = atom_types[idx_source];
             int type_target = atom_types[idx_target];
