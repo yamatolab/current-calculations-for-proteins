@@ -840,7 +840,7 @@ private:
             Vector3d crd_source = t_crd.row(idx_source);
 
             Vector3d f_temp = Vector3d::Zero();
-            Matrix3d bJ_mat = Matrix3d::Zero();
+            Vector3d bJ_mat_vi = Vector3d::Zero();
 
             for (int j = 0; j < size_pairs; j++){
 
@@ -927,12 +927,12 @@ private:
                 bJ.col(0) = bJx;
                 bJ.col(1) = bJy;
                 bJ.col(2) = bJz;
-                Matrix<double, 3, 3> multi_j = -multipole_j * bJ;
+                Matrix<double, 10, 1> bJ_vi = bJ * vi;
 
                 f_temp += f;
-                bJ_mat += multi_j;
+                bJ_mat_vi -= multipole_j * bJ_vi;
             }
-            Vector3d h_ij = ( crd_source * f_temp.dot(vi) - bJ_mat * vi ) * 0.5 * charge;
+            Vector3d h_ij = ( crd_source * f_temp.dot(vi) - bJ_mat_vi ) * 0.5 * charge;
 
             int idx_target = cells[0].leaf[0] - 1;
             int Jgrp = iatom_to_igroup[idx_target];
