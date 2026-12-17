@@ -470,7 +470,7 @@ private:
             double qjdy = qj * dy;
             double qjdz = qj * dz;
             
-            Matrix<double, 10, 1> multipole_atom = Matrix<double, 10, 1>::Zero();
+            Matrix<double, 10, 1> multipole_atom;
 
             // calculate multipole
             multipole_atom(0) = qj * 1.0;
