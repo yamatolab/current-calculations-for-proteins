@@ -193,7 +193,7 @@ public:
         const MatrixXd& input_c6s,
         const MatrixXd& input_c12s){
 
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         // set parameters
         natom   = input_natom;
@@ -211,7 +211,7 @@ public:
         set_atom_type(input_atom_types);
         set_vdw_coeffs(input_c6s, input_c12s);
 
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "setup time: " << t1 - t0 << " seconds" << std::endl;
         }
@@ -246,7 +246,7 @@ public:
 
     // read trajectory, initialize variables for flux calculation
     void initialize(const MatrixXd& crd, const MatrixXd& vel){
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         // initialize variables
         t_crd = crd;
@@ -270,7 +270,7 @@ public:
             eflux_ij_far  = MatrixXd::Zero(ngrp, ngrp);
         }
 
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "initialize time: " << t1 - t0 << " seconds" << std::endl;
         }
@@ -374,7 +374,7 @@ private:
 public:
     // create all_cells for all groups (main function to setup cells)
     std::vector<All_cell> setup_all_cells(){
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         all_cells = std::vector<All_cell>();
         int size_group = gname_iatoms_pairs.size();
@@ -432,7 +432,7 @@ public:
             }
             all_cells.push_back(all_cell);
         }
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "setup_all_cells time: " << t1 - t0 << " seconds" << std::endl;
         }
@@ -632,7 +632,7 @@ private:
 
     // calculate force and flux for near atom-atom pairs
     void cal_force_hflux_near(const std::vector<Cell>& cells){
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         int size_source = pairs_near.size();
         for (int i = 0; i < size_source; i++){
@@ -711,7 +711,7 @@ private:
                 hflux_ij_near[jgrp-1][igrp-1] += h_ij;
             }
         }
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "cal_force_near time: " << t1 - t0 << std::endl;
         }
@@ -719,7 +719,7 @@ private:
 
     // calculate force and flux for near atom-atom pairs
     void cal_force_eflux_near(const std::vector<Cell>& cells){
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         int size_source = pairs_near.size();
         for (int i = 0; i < size_source; i++){
@@ -806,7 +806,7 @@ private:
                 eflux_ij_near(jgrp-1, igrp-1) -= e_ij;
             }
         }
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "cal_force_near time: " << t1 - t0 << std::endl;
         }
@@ -815,7 +815,7 @@ private:
     // calculate force and flux for far atom-cell pairs
     void cal_force_hflux_far(const std::vector<Cell>& cells){
 
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         int size_source = pairs_far.size();
         Matrix<double, 10, 1> bJx, bJy, bJz;
@@ -944,7 +944,7 @@ private:
             count_far += size_pairs;
 
         }
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "cal_force_far time: " << t1 - t0 << std::endl;
         }
@@ -953,7 +953,7 @@ private:
     // calculate force and flux for far atom-cell pairs
     void cal_force_eflux_far(const std::vector<Cell>& cells){
 
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
 
         int size_source = pairs_far.size();
         Matrix<double, 10, 1> bJx, bJy, bJz;
@@ -1072,7 +1072,7 @@ private:
             count_far += size_pairs;
 
         }
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         if (output_to_err_file == true){
             std::cerr << "cal_force_far time: " << t1 - t0 << std::endl;
         }
@@ -1273,19 +1273,19 @@ private:
 public:
     // main function to calculate coulomb flux using treecode
     void cal_coulomb_flux_treecode(const std::vector<All_cell>& all_cells) {
-        int t0 = time_now();
+        std::uint64_t t0 = time_now();
         get_all_cells(all_cells);
-        int t1 = time_now();
+        std::uint64_t t1 = time_now();
         cal_p();
-        int t2 = time_now();
+        std::uint64_t t2 = time_now();
         cal_M2M();
-        int t3 = time_now();
+        std::uint64_t t3 = time_now();
         cal_force_and_flux();
-        int t4 = time_now();
+        std::uint64_t t4 = time_now();
         cal_bonded_flux();
-        int t5 = time_now();
+        std::uint64_t t5 = time_now();
         add_flux();
-        int t6 = time_now();
+        std::uint64_t t6 = time_now();
         if (output_to_err_file == true){        
             std::cerr << "get_all_cells time: " << t1 - t0 << std::endl;
             std::cerr << "cal_p time: " << t2 - t1 << std::endl;
@@ -1306,7 +1306,7 @@ public:
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     // get current time in microseconds
-    int time_now(){
+    std::uint64_t time_now(){
  
         auto start = std::chrono::system_clock::now();
         auto now = std::chrono::duration_cast<std::chrono::microseconds>(start.time_since_epoch()).count();
