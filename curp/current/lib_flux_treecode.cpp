@@ -847,7 +847,7 @@ private:
                 int   idx_cell = pairs[j];
                 const Cell& cell     = cells[idx_cell];
 
-                Vector3d rc = cell.rc;
+                const Vector3d& rc = cell.rc;
                 double   dx = crd_source(0) - rc(0);
                 double   dy = crd_source(1) - rc(1);
                 double   dz = crd_source(2) - rc(2);
