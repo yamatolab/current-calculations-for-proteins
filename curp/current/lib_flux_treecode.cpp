@@ -91,8 +91,8 @@ private:
     std::vector<std::pair<int, std::vector<int>>> pairs_far;    // [[1, [cell1, cell2, ...]], [2, [cell1, cell2, ...]], ...]
 
     // for debugging
-    double count_near = 0.0;     // counter of atom-atom pairs
-    double count_far  = 0.0;     // counter of atom-cell pairs
+    std::uint64_t count_near = 0;     // counter of atom-atom pairs
+    std::uint64_t count_far  = 0;     // counter of atom-cell pairs
 
     bool output_to_err_file = false; // if true, output process time for each function to error file
 
@@ -252,8 +252,8 @@ public:
         t_crd = crd;
         t_vel = vel;
 
-        count_near = 0.0;
-        count_far  = 0.0;
+        count_near = 0;
+        count_far  = 0;
 
         // initialize flux variables
         if (flag_heat == true){
