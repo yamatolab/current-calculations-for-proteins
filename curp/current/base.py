@@ -44,7 +44,8 @@ class CalculatorBase(TimeStore):
         self.__gpair_table = gpair_table
 
         # interaction table
-        self.__interact_table = [ np.array(t) for t in interact_table]
+        if interact_table is not None:
+            self.__interact_table = [ np.array(t) for t in interact_table]
 
         # make a table to convert the atom index into the group index.
         iatm_to_igrp = np.zeros([natom])
