@@ -761,8 +761,11 @@ private:
 
                     Vector3d crd_target = t_crd.row(idx_target);
                     Vector3d rij = crd_source - crd_target;
+                    double rx = rij(0);
+                    double ry = rij(1);
+                    double rz = rij(2);
                 
-                    double r = sqrt(rij(0) * rij(0) + rij(1) * rij(1) + rij(2) * rij(2));
+                    double r = sqrt(rx * rx + ry * ry + rz * rz);
 
                     double inv_r   = 1.0 / r;
                     double inv_r2  = inv_r * inv_r;
